@@ -1,0 +1,88 @@
+{
+  "Passing yards": {
+    "half_life": 8,
+    "prior_games": 6,
+    "adjust": [
+      "home",
+      "weather"
+    ]
+  },
+  "Completions": {
+    "half_life": 4,
+    "prior_games": 3,
+    "adjust": [
+      "home",
+      "weather"
+    ]
+  },
+  "Rushing yards": {
+    "half_life": 4,
+    "prior_games": 1,
+    "adjust": [
+      "home",
+      "weather"
+    ]
+  },
+  "Carries": {
+    "half_life": 2,
+    "prior_games": 1,
+    "adjust": [
+      "weather"
+    ]
+  },
+  "Receiving yards": {
+    "half_life": 4,
+    "prior_games": 3,
+    "adjust": [
+      "home",
+      "weather"
+    ]
+  },
+  "Receptions": {
+    "half_life": 4,
+    "prior_games": 10,
+    "adjust": [
+      "home",
+      "weather"
+    ]
+  },
+  "Passing TDs": {
+    "half_life": 4,
+    "prior_games": 1,
+    "adjust": [
+      "home",
+      "weather"
+    ],
+    "defense": {
+      "group": "position",
+      "kind": "schedule",
+      "weight": 0.25
+    }
+  },
+  "Receiving TDs": {
+    "half_life": 16,
+    "prior_games": 6,
+    "adjust": [
+      "weather"
+    ]
+  },
+  "Rushing TDs": {
+    "half_life": 8,
+    "prior_games": 3,
+    "adjust": [
+      "weather"
+    ]
+  },
+  "Anytime TD": {
+    "half_life": 8,
+    "prior_games": 3,
+    "adjust": [
+      "weather"
+    ],
+    "defense": {
+      "group": "All",
+      "kind": "schedule",
+      "weight": 1.0
+    }
+  }
+}

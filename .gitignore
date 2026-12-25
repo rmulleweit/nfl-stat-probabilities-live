@@ -1,0 +1,9 @@
+data/*
+!data/game_precip.csv
+snapshot.js
+Midnight.html
+fourth-and-forecast.html
+dist/
+__pycache__/
+.DS_Store
+.venv/
