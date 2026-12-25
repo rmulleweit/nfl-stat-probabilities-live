@@ -4,6 +4,10 @@
 
 How likely is a quarterback to throw for 250 yards this week? Search for a player or team, choose a stat, and move the line to see the model probability alongside recent game results.
 
+![Josh Allen’s probability curve and last 10 games at a line of 250 passing yards](docs/screenshots/player.png)
+
+In this example, Allen reached 250 yards in 5 of his last 10 games. The model estimates a 39.3% chance against Denver. The screenshots show Week 16 of the 2026 season. [See current projections](https://nfl-stat-probabilities-live.pages.dev/).
+
 ## Using the dashboard
 
 - **Players** — Select a point on the probability curve or a row in the threshold table. The recent game chart and opponent history update with the line. Choose **Revert to model projection** to return to the opening line.
@@ -11,6 +15,16 @@ How likely is a quarterback to throw for 250 yards this week? Search for a playe
 - **Matchups** — Open a game to see both teams, player projections, and defensive rankings.
 - **Explore** — Filter by position, team, opponent, and probability, then open a player or compare two selections.
 - **Game weather** — Follow the link below a player’s name to check hourly conditions, projection changes, and past games in similar weather.
+
+## Screenshots
+
+| Compare players | Game matchups |
+| --- | --- |
+| [![Josh Allen and Jared Goff at the same passing line](docs/screenshots/compare.png)](docs/screenshots/compare.png) | [![Buffalo and Denver quarterback projections and recent games](docs/screenshots/matchup.png)](docs/screenshots/matchup.png) |
+| **Game weather** | **Explore** |
+| [![Denver’s hourly forecast and Allen’s results in similar weather](docs/screenshots/weather.png)](docs/screenshots/weather.png) | [![Anytime touchdown probabilities ranked by player](docs/screenshots/explore.png)](docs/screenshots/explore.png) |
+
+Select a screenshot to view it at full size.
 
 ## Reading a projection
 
