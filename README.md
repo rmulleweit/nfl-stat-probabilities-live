@@ -1,6 +1,6 @@
 # NFL Stat Probabilities
 
-[Open NFL Stat Probabilities](https://rmulleweit.github.io/nfl-stat-probabilities-live/)
+[Open NFL Stat Probabilities](https://nfl-stat-probabilities-live.pages.dev/)
 
 How likely is a quarterback to throw for 250 yards this week? Search for a player or team, choose a stat, and move the line to see the model probability alongside recent game results.
 
@@ -22,7 +22,7 @@ Projections assume the player participates. Check the data timestamp and player 
 
 ## Data and updates
 
-[GitHub Actions](https://github.com/rmulleweit/nfl-stat-probabilities-live/actions/workflows/refresh.yml) runs the Python model on pushes to main, on manual runs, and every four hours at 23 minutes past the hour UTC. A successful run publishes the dashboard to GitHub Pages. Stats can lag completed games while the source feeds update.
+[GitHub Actions](https://github.com/rmulleweit/nfl-stat-probabilities-live/actions/workflows/refresh.yml) runs the Python model on pushes to main, on manual runs, and every four hours at 23 minutes past the hour UTC. The public site runs on Cloudflare Pages and loads the latest projection data from GitHub Pages. Refresh the page to see new data after a successful run. Stats can lag completed games while the source feeds update.
 
 - [nflverse](https://github.com/nflverse/nflverse-data) supplies player statistics and rosters. [nfldata](https://github.com/nflverse/nfldata) supplies schedules and results.
 - [Open-Meteo](https://open-meteo.com/) and [MET Norway](https://api.met.no/) provide weather forecasts. The historical precipitation archive is stored in `data/game_precip.csv`.
