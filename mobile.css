@@ -1,0 +1,137 @@
+#phoneNav,#filtersToggle,.rosterToggle,#joint{display:none}
+@media(max-width:850px){
+ html{scroll-padding:12px 0 calc(88px + env(safe-area-inset-bottom))}
+ body.classic{padding-bottom:calc(78px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+ .classic header{display:flex;position:relative;flex-wrap:wrap;gap:6px;padding:6px 12px 9px;min-height:54px}
+ .classic header nav,.classic header #date{display:none}
+ .classic #openRail{width:34px;height:40px;font-size:20px}
+ .classic header .homeLink{flex:1;min-width:0}
+ .classic header strong{font-size:clamp(14px,4vw,17px);max-width:none;line-height:1.12;white-space:normal}
+ .classic header strong svg{display:none}
+ .classic #appearance button{font-size:12px;min-height:31px;padding:4px 7px}
+ .classic header #find{flex:1 0 100%;min-width:0}
+ .classic #search,.classic .choosePlayer input{height:45px;font-size:16px}
+ .classic input:not([type=range]),.classic select{font-size:16px;min-height:42px;min-width:0}
+ .classic #results,.classic .options,#welcome #results{width:100%;max-height:min(44dvh,325px);overscroll-behavior:contain}
+ .classic #results button,.classic .person{min-height:54px;text-align:left}
+ .classic .favorite{height:40px;width:38px}
+ .classic #rail.shown{top:51px;max-height:calc(100dvh - 135px);width:min(265px,84vw)}
+ #phoneNav{display:grid!important;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:10;padding:0 3px env(safe-area-inset-bottom);background:var(--page);border-top:1px solid var(--frame);box-shadow:0 -6px 18px #0001}
+ #phoneNav button{color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;font-size:12px;font-weight:550;border-top:3px solid transparent}
+ #phoneNav .current{border-color:var(--blue);color:var(--blue);background:linear-gradient(#269aff16,transparent)}
+ .classic main{margin:0;padding:12px;min-width:0}
+ .classic #welcome{width:auto;margin:10svh 20px 0}
+ #welcome:focus-within{margin-top:18px}
+ #welcome #search{height:56px}
+ .classic #bio h1{font-size:21px}
+ .classic section{gap:5px 10px}
+ .classic section #bio{flex:1;min-width:0}
+ .classic #bio .identity{gap:6px}
+ .classic #portrait .portrait{width:58px;height:68px}
+ .classic #bio button{font-size:13px;gap:4px}
+ .classic #bio small{font-size:12px}
+ .classic #defenseJump{padding:3px 0;min-height:32px}
+ .classic #weatherPanel .wx{display:block;width:100%;padding:5px 0 8px}
+ .classic .wxline{gap:4px 12px;font-size:13px}
+ .classic .wxline a{padding:5px 0;font-weight:600}
+ .classic .wxnote{font-size:13px}
+ .classic #tabs,.classic.compare #props,.classic #tabs:has(button:nth-child(5)),.classic #wxFilters,.classic .hours,.classic #fixtures{
+ display:flex;flex-flow:row nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 0;max-width:100%;min-width:0}
+ .classic #tabs button,.classic #tabs:has(button:nth-child(5)) button,.classic.compare #props button,.classic #wxFilters button{
+ flex:none;white-space:nowrap;font-size:14px;padding:8px 13px;min-height:42px;scroll-snap-align:start;font-weight:550;color:var(--sub);border:1px solid var(--frame);border-radius:8px}
+ .classic #tabs button.on,.classic.compare #props button[aria-pressed=true],.classic #wxFilters button[aria-pressed=true]{background:#259cff20;color:var(--blue);border-color:var(--blue)}
+ .classic .answer{margin:10px 0 0;grid-template-columns:1.15fr 1fr 1fr;font-size:12px;background:var(--paper);border-radius:12px 12px 0 0;border-bottom:0;padding:12px 6px;align-items:center;text-align:center}
+ .classic .answer>div:first-child{font-size:0;text-align:left;padding-inline:7px}
+ .classic .answer h2{font-size:18px;margin:0}
+ .classic .answer>div:nth-child(2){border:none}
+ .classic .answer b{font-size:clamp(21px,6vw,28px);color:var(--ink)}
+ .classic #pct{font-size:clamp(27px,7.6vw,34px)}
+ .classic .answer em{display:block;font-size:12px;color:var(--sub)}
+ .classic .lead>.lineCard{display:flex;padding:8px 12px;background:var(--paper);border:1px solid var(--frame);border-radius:0 0 12px 12px;margin:0 0 12px}
+ .classic .lineCard h3{font-size:15px}
+ .classic #lineHelp{font-size:13px}
+ .classic .adjust{display:grid;grid-template-columns:42px minmax(0,1fr) 42px 70px;gap:9px;margin:5px 0}
+ .classic .adjust button,.classic #num{width:100%;height:44px;padding:0;background:var(--field);border-radius:8px}
+ .classic #slider{width:100%;height:44px;background-size:100% 7px;background-repeat:no-repeat;background-position:center}
+ .classic #slider::-webkit-slider-thumb{height:26px;width:26px;background:var(--blue);border:2px solid var(--paper)}
+ .classic .how:has([hidden]){display:none}
+ .classic #lineSource{min-height:38px;width:100%}
+ .classic #recent{grid-area:1/1}
+ .classic #distribution{grid-area:2/1}
+ .classic #curve{touch-action:pan-y}
+ .classic .plot>div{padding:10px;gap:5px}
+ .classic .plot svg{width:100%;flex:none;height:auto}
+ .classic #bars{aspect-ratio:420/236}
+ .classic .plot .caption{gap:6px;flex-wrap:wrap}
+ .classic summary,.classic #thresholds button,.classic .roster button{min-height:44px}
+ .classic #statsDrawer{border:1px solid var(--frame);border-radius:9px;padding:4px 10px;margin-bottom:10px}
+ .classic #statsDrawer summary{padding:10px 0}
+ .classic #metrics strong{font-size:16px}
+ .classic #bottom{font-size:12px}
+ .classic #filtersToggle,.classic .rosterToggle{display:block;min-height:42px;padding:7px 12px;background:var(--field);border-radius:8px;font-weight:600}
+ #filtersToggle{margin-left:auto}
+ .classic #filterPanel:not(.expanded),.classic .roster:not(.expanded){display:none}
+ .classic .rosterToggle{width:100%;margin-top:10px}
+ .classic #filterPanel select,.classic #filterPanel input{width:100%}
+ .classic #filterPanel input[type=checkbox]{width:21px;min-height:21px}
+ .classic .xActions select{font-size:15px}
+ .classic .xRow:not(.xHead){background:var(--paper);border:1px solid var(--frame);border-radius:10px;margin:9px 0;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 38px}
+ .classic .xName{font-size:14px;text-align:left}
+ .classic .xRow input[type=checkbox]{width:20px;min-height:20px;margin:0}
+ .classic #leaderboard{border:0;padding:0}
+ .classic .xRank,.classic .xHit,.classic .xProj{font-size:15px}
+ .classic #fixtures button{flex:none;width:134px;scroll-snap-align:start;padding:7px}
+ .classic #fixtures button[aria-pressed=true]{border-color:var(--blue)}
+ .classic #fixtures button span{margin-top:2px}
+ .classic .hours{align-items:stretch;gap:6px;background:none}
+ .classic .hours .hour{flex:none;width:132px;scroll-snap-align:start;border-radius:9px;border:1px solid var(--frame);padding:10px}
+ .classic .hours .kick{background:#299cff1f;border-color:var(--blue)}
+ .classic #hourly .row{flex-wrap:wrap;gap:4px}
+ .classic #range,.classic #minimum{height:40px}
+ .classic #mobilePair{display:grid;gap:10px;margin:10px 0;padding:0;border:0}
+ #mobilePair>div{background:var(--paper);border:1px solid var(--frame);border-top:3px solid var(--blue);border-radius:9px;padding:9px;font-weight:600;overflow-wrap:anywhere}
+ #mobilePair>div+div{border-top-color:#ef9944}
+ #mobilePair .logo{width:27px;height:22px;vertical-align:middle;margin-right:4px}
+ #mobilePair small{display:block}
+ .classic #joint{display:block;border:1px solid var(--frame);border-radius:10px;padding:12px;margin-bottom:14px}
+ .jointPlot{height:145px;display:flex;position:relative;gap:3px;margin:14px 0 8px;border-bottom:var(--edge)}
+ .jointPlot:after{content:"";position:absolute;bottom:var(--cut);inset-inline:0;border-top:2px dashed var(--sub);pointer-events:none}
+ .jointPlot button{flex:1;position:relative;padding:0}
+ .jointPlot button.chosen{background:#8796a72e}
+ .jointPlot span{position:absolute;left:2%;width:46%;background:var(--blue);border-radius:3px 3px 0 0}
+ .jointPlot span+span{left:52%;background:#ef9944}
+ .classic .row,.classic .scores{min-width:0;gap:7px}
+ .classic .row h3,.classic .row h1{min-width:0;overflow-wrap:anywhere}
+ .classic .row select{max-width:100%}
+ .classic .filters label{min-width:0}
+ .classic .filters select{max-width:100%}
+}
+@media(max-width:850px){
+ .classic #dashboard section{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 10px}
+ .classic #defenseJump{grid-column:2;justify-self:start;text-align:left}
+ .classic #bio .identity>div{min-width:0;flex:1}
+ .classic #bio .nameLine{gap:2px 6px}
+ .classic #bio .favorite{margin-left:auto}
+ .classic #bio button:not(.favorite){text-align:left;min-height:32px}
+ .classic #bio button small{width:auto}
+ .classic #bio .byline{color:var(--sub)}
+ .classic #bio h1{overflow-wrap:anywhere}
+ .classic #mobilePair>div+div b{color:var(--ink)}
+ .classic .jointPlot button{min-width:0}
+ .classic .jointPlot button:focus-visible{outline:2px solid var(--blue)}
+ .classic .lineCard .how:has(#lineSource[hidden]){display:none}
+ .classic .lineCard .how:has(#lineSource:not([hidden])){display:block}
+ .classic #history .row{flex-wrap:wrap}
+ .classic #hourly .hour{min-width:145px}
+ .classic #tools select{font-size:14px}
+}
+@media(max-width:850px){
+ :root[data-theme=white]{--paper:#f5f8fc}
+ [data-theme=white] .classic #filtersToggle,[data-theme=white] .classic .rosterToggle{background:#e8f2ff;color:#095192}
+ .classic .answer>div:first-child h2{line-height:1.3}
+ .classic .lineCard .adjust button{color:var(--blue)}
+ .classic .favorite{touch-action:manipulation}
+ .classic #welcome .startLinks>*{padding-block:12px}
+ .classic #history .row h3{flex:1 1 160px}
+ .classic #history .row button{min-height:42px}
+}

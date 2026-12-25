@@ -6,8 +6,13 @@ let id,p,stat,s,t,h,opponent;
 const chance=(data,v)=>data.chance[Math.round(v*2)];
 const fmt=displayChance;
 function player(i){
+ $('search').blur()
+ if(D.directory){
+  $('results').hidden=true
+  $('search').value=''
+  return Site.go(Site.route('Players',i))
+ }
  if(!$('welcome').hidden){
-  $('search').blur()
   $('welcome').hidden=true
   $('dashboard').hidden=false
   document.body.classList.remove('searching')
@@ -106,7 +111,7 @@ function bars(){
  let [y,n,o,a]=h[i];$('hint').textContent=y+' W'+n+(D.outcomes[y+'-'+n+'-'+o]?.[1]?' at ':' vs ')+o+' · '+a+' '+statLabel(stat)+' · '+(a>=t?'Hit':'Miss')
  });
 }
-$('curve').onpointermove=e=>{let matrix=$("curve").getScreenCTM();if(!matrix)return;let x=(e.clientX-matrix.e)/matrix.a;
+$('curve').onpointermove=e=>{if(e.pointerType==='touch')return;let matrix=$("curve").getScreenCTM();if(!matrix)return;let x=(e.clientX-matrix.e)/matrix.a;
  let v=Math.min(+$('slider').max,Math.max(0,Math.round((x-52)/360*$('slider').max*2)/2));
  if(e.buttons===1){if(v!==t)update(v)}else drawCurve(v)};
 $('curve').onclick=e=>$('curve').onpointermove({clientX:e.clientX,buttons:1});

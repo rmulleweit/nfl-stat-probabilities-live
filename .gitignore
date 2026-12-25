@@ -7,3 +7,4 @@ dist/
 __pycache__/
 .DS_Store
 .venv/
+nfl-stat-probabilities-live.zip

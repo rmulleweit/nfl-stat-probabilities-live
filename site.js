@@ -103,6 +103,20 @@ const Site=(()=>{
   if((isPlayer?0:page==='Compare'?1:page==='Explore'?3:2)===j)b.className='current'
   rail.append(b)
  })
+ const dock=document.createElement('div')
+ dock.id='phoneNav';dock.style.display='none';dock.setAttribute('role','navigation');dock.setAttribute('aria-label','Main')
+ Array.from(rail.children).slice(0,4).forEach((b,j)=>{
+  const item=b.cloneNode(true)
+  if(item.classList.contains('current'))item.setAttribute('aria-current','page')
+  item.onclick=()=>{
+   closeMenu()
+   if(!j&&isPlayer){window.scrollTo(0,0);by('search').focus();return}
+   if(item.classList.contains('current')&&page!=='GameWeather'&&page!=='Weather')window.scrollTo(0,0)
+   else actions[j]()
+  }
+  dock.append(item)
+ })
+ document.body.append(dock)
  const menu=by('openRail')
  function closeMenu(){rail.classList.remove('shown');menu.setAttribute('aria-expanded','false')}
  menu.onclick=()=>menu.setAttribute('aria-expanded',rail.classList.toggle('shown'))
@@ -136,7 +150,7 @@ const Site=(()=>{
    const found=options().filter(i=>{const p=players[i];return norm(p.name+' '+p.team+' '+p.pos+' '+D.teams[p.team]).includes(q)})
    found.sort((a,b)=>Number(saved.has(b))-Number(saved.has(a))||Number(!!players[a].missed)-Number(!!players[b].missed)||players[b].extra.length-players[a].extra.length)
    list.replaceChildren();index=-1;list.hidden=false;list.scrollTop=0;input.setAttribute('aria-expanded','true')
-   for(const i of found){
+   for(const i of (matchMedia('(max-width:850px)').matches ? found.slice(0,40) : found)){
     const b=person(i,()=>{close();input.value='';input.blur();choose(i)})
     b.id=list.id+'-'+i;b.tabIndex=-1;b.setAttribute('role','option')
     b.onmousedown=e=>e.preventDefault()

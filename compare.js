@@ -53,7 +53,9 @@ function render(){
    const cell=document.createElement('div')
    cell.textContent=P[i].name
    const n=document.createElement('b');n.textContent=pct(i,t)
-   cell.append(n);return cell
+   const sub=document.createElement('small')
+   sub.textContent='Proj. '+P[i].stats[stat].proj
+   cell.insertAdjacentHTML('afterbegin',teamMark(P[i].team));cell.append(n,sub);return cell
  }))
  Site.sync({id:pick[0],right:pick[1],prop:stat,line:t,period:n})
  $('range').title='Shared line. Drag to change both players’ thresholds.'
@@ -76,6 +78,7 @@ function render(){
   card.querySelector('.minor').textContent=t+'+ '+statLabel(stat)+' · '+rows[j].length+' games · Avg '+r.avg
   gameChart(card.querySelector('.graph'),rows[j],t,bounds,card.querySelector('.muted'))
  })
+ if(matchMedia('(max-width:850px)').matches)drawPair(rows,t)
  const step=props[stat][1],start=Math.max(0,Math.min(t-2*step,+$('range').max-4*step))
  const lines=nearbyLines(t,step,+$('range').max,5,isTD(stat)&&t>=1?1:0)
  $('ladder').replaceChildren()
@@ -102,3 +105,47 @@ for(const k of Object.keys(props)){
 document.querySelector('.toolbox').before(propTabs)
 $('prop').parentElement.hidden=true
 changeProp(Q.get('line'))
+
+// Align the most recent results on the right, even for unequal history lengths.
+function drawPair(rows,line){
+ let panel=$('joint')
+ if(!panel){
+  panel=document.createElement('article');panel.id='joint'
+  $('mobilePair').after(panel)
+ }
+ const count=Math.max(...rows.map(r=>r.length))
+ panel.replaceChildren()
+ if(!count)return
+ const [low,high]=scaleFor(rows.flat(),line)
+ const title=document.createElement('h3')
+ title.textContent='Recent games · '+statLabel(stat)
+ const graph=document.createElement('div')
+ graph.className='jointPlot'
+ const hint=document.createElement('div')
+ hint.className='muted';hint.setAttribute('aria-live','polite')
+ const y=x=>100*(x-low)/(high-low)
+ graph.style.setProperty('--cut',y(line)+'%')
+ for(let j=0;j<count;j++){
+  const b=document.createElement('button'),labels=[]
+  for(let k=0;k<2;k++){
+   const row=rows[k][j+rows[k].length-count]
+   const bar=document.createElement('span')
+   if(row){
+    const v=row[3]
+    bar.style.bottom=Math.min(y(0),y(v))+'%'
+    bar.style.height=Math.max(.8,Math.abs(y(v)-y(0)))+'%'
+    labels.push(P[pick[k]].name+' · W'+row[1]+' '+row[2]+' · '+v)
+   }
+   b.append(bar)
+  }
+  b.setAttribute('aria-label',labels.join(' / '))
+  b.onfocus=b.onclick=()=>{
+   for(const other of graph.children)other.classList.toggle('chosen',other===b)
+   hint.textContent=labels.join('  /  ')
+  }
+  graph.append(b)
+ }
+ hint.textContent='Line '+line+' · Tap bars for results. Newest games on the right.'
+ panel.append(title,graph,hint)
+}
+matchMedia('(max-width:850px)').addEventListener('change',e=>{if(e.matches)render()})
